@@ -29,13 +29,6 @@ const ROLES = [
   'Future Cloud Security Architect',
 ];
 
-const NAV_LINKS = [
-  { label: 'Architecture', href: '#architecture' },
-  { label: 'Certifications', href: '#certifications' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
-];
-
 const CLI_COMMAND = '> show status --keshav';
 
 const CLI_OUTPUT_LINES = [
@@ -460,19 +453,6 @@ export default function Hero() {
               </span>
             </a>
 
-            {/* Desktop Navigation Links */}
-            <div className="hidden md:flex items-center gap-1">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="relative px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors rounded-lg hover:bg-white/[0.05]"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-
             {/* Live Status Badge + Mobile Toggle */}
             <div className="flex items-center gap-3">
               <div className="hidden sm:flex items-center gap-2 rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-3.5 py-1.5">
@@ -489,7 +469,7 @@ export default function Hero() {
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-label="Toggle Menu"
-                className="md:hidden inline-flex items-center justify-center rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                className="sm:hidden inline-flex items-center justify-center rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:text-white transition-colors cursor-pointer"
               >
                 {mobileMenuOpen ? (
                   <X className="w-5 h-5" />
@@ -500,7 +480,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Mobile Dropdown Menu */}
+          {/* Mobile Status Drawer */}
           <AnimatePresence>
             {mobileMenuOpen && (
               <motion.div
@@ -508,25 +488,13 @@ export default function Hero() {
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.22 }}
-                className="md:hidden overflow-hidden border-t border-white/10 mt-3 pt-3"
+                className="sm:hidden overflow-hidden border-t border-white/10 mt-3 pt-3"
               >
-                <div className="flex flex-col gap-1 pb-2">
-                  {NAV_LINKS.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                  <div className="mt-2 flex items-center gap-2 rounded-lg border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-2">
-                    <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse" />
-                    <span className="font-mono-code text-[11px] font-semibold text-[#10B981]">
-                      CCNA CERTIFIED • OPEN TO WORK
-                    </span>
-                  </div>
+                <div className="flex items-center gap-2 rounded-lg border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-2">
+                  <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse" />
+                  <span className="font-mono-code text-[11px] font-semibold text-[#10B981]">
+                    CCNA CERTIFIED • OPEN TO WORK
+                  </span>
                 </div>
               </motion.div>
             )}
