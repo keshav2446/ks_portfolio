@@ -67,12 +67,13 @@ export const DOORS_DATA = [
       'RESTful APIs, MongoDB & JWT Auth Security',
     ],
   },
+
   {
-    id: 'contact',
+    id: 'skills',
     gateNumber: 'GATE 04',
-    plaqueTitle: 'SKILLS & UPLINK',
-    title: 'Arsenal & Direct Uplink',
-    subtitle: 'Complete tech matrix, copy-paste contacts & terminal.',
+    plaqueTitle: 'SKILLS',
+    title: 'Technical Arsenal',
+    subtitle: 'Full-stack MERN, enterprise networking, AI/ML & cloud tools.',
     icon: Terminal,
     doorGradient: 'from-[#3B2610] via-[#26180A] to-[#140C05]',
     borderAccent: 'border-amber-400/55',
@@ -80,12 +81,14 @@ export const DOORS_DATA = [
     textAccent: 'text-amber-300',
     badgeBg: 'bg-amber-400/12 border-amber-400/40 text-amber-300',
     points: [
-      'Networking: Cisco IOS, OSPF/BGP, VLANs, EVE-NG',
-      'Full-Stack: React, Node, Express, MongoDB',
-      'One-Click Copy Email & Direct Phone HUD',
-      'Encrypted Transmission Contact Terminal',
+      'Networking: Cisco IOS, CCNA, CCNP, OSPF/BGP, EVE-NG',
+      'Full-Stack: React, Node, Express, MongoDB, Tailwind',
+      'Languages & AI: JavaScript, Java, Python, TensorFlow',
+      'Cloud & Ops: AWS, Git/GitHub, Postman, Webhooks',
     ],
   },
+
+
 ];
 
 export default function PortalDoors({ onOpenDoor }) {

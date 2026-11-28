@@ -1,118 +1,23 @@
-import React, { useState, useRef } from 'react';
+import React, { useRef } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useMotionTemplate,
-} from 'framer-motion';
-import {
-  Network,
-  Code2,
-  Cpu,
-  Cloud,
   Mail,
   ArrowUpRight,
   Terminal,
   ArrowUp,
   ExternalLink,
-  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-
-const SKILL_CATEGORIES = [
-  {
-    id: 'networking',
-    code: 'SYS-01 // CORE FOCUS',
-    title: 'Networking & Security',
-    icon: Network,
-    accent: 'emerald',
-    skills: [
-      { name: 'Cisco IOS', level: 90, status: 'VERIFIED' },
-      { name: 'Routing & Switching (CCNA)', level: 95, status: 'CERTIFIED' },
-      { name: 'CCNP Enterprise', level: 68, status: 'IN PROGRESS' },
-      { name: 'OSPF / BGP / VLANs', level: 88, status: 'ACTIVE' },
-      { name: 'EVE-NG Labs', level: 92, status: 'PRODUCTION' },
-      { name: 'Network Security', level: 82, status: 'SCALING' },
-    ],
-  },
-  {
-    id: 'fullstack',
-    code: 'SYS-02 // PRODUCTION',
-    title: 'Full-Stack Web (MERN)',
-    icon: Code2,
-    accent: 'cyan',
-    skills: [
-      { name: 'React.js', level: 92, status: 'EXPERT' },
-      { name: 'Node.js', level: 86, status: 'PRODUCTION' },
-      { name: 'Express.js', level: 88, status: 'PRODUCTION' },
-      { name: 'MongoDB', level: 85, status: 'PRODUCTION' },
-      { name: 'RESTful APIs', level: 90, status: 'VERIFIED' },
-      { name: 'JWT Authentication', level: 88, status: 'SECURED' },
-      { name: 'Tailwind CSS', level: 94, status: 'EXPERT' },
-    ],
-  },
-  {
-    id: 'languages',
-    code: 'SYS-03 // COMPUTE & AI',
-    title: 'Languages & AI/ML',
-    icon: Cpu,
-    accent: 'cyan',
-    skills: [
-      { name: 'JavaScript (ES6+)', level: 92, status: 'PRIMARY' },
-      { name: 'Core Java', level: 80, status: 'SOLID' },
-      { name: 'Python', level: 84, status: 'ACTIVE' },
-      { name: 'TensorFlow', level: 75, status: 'APPLIED' },
-      { name: 'OpenCV', level: 78, status: 'APPLIED' },
-    ],
-  },
-  {
-    id: 'cloud-tools',
-    code: 'SYS-04 // INFRA & OPS',
-    title: 'Cloud, Tools & APIs',
-    icon: Cloud,
-    accent: 'emerald',
-    skills: [
-      { name: 'AWS (Basic)', level: 72, status: 'EXPANDING' },
-      { name: 'Git & GitHub', level: 92, status: 'DAILY' },
-      { name: 'GitLab', level: 82, status: 'ACTIVE' },
-      { name: 'Postman', level: 90, status: 'DAILY' },
-      { name: 'Meta APIs', level: 78, status: 'INTEGRATED' },
-      { name: 'Webhooks', level: 84, status: 'AUTOMATED' },
-    ],
-  },
-];
-
-const MARQUEE_STACK = [
-  'Cisco IOS',
-  'CCNA 200-301',
-  'CCNP Enterprise',
-  'OSPF & BGP',
-  'EVE-NG',
-  'React.js',
-  'Node.js',
-  'Express.js',
-  'MongoDB',
-  'Tailwind CSS',
-  'JWT Auth',
-  'JavaScript ES6+',
-  'Core Java',
-  'Python',
-  'TensorFlow',
-  'OpenCV',
-  'AWS Cloud',
-  'Git & GitHub',
-  'Postman',
-  'Webhooks',
-];
 
 const CONNECT_CHANNELS = [
   {
     id: 'gmail',
     label: 'GMAIL // DIRECT INBOX',
     title: 'keshavsin16@gmail.com',
-    description: 'Send a direct email for hiring, NetOps roles, or project collaboration.',
-    href: 'mailto:keshavsin16@gmail.com?subject=Opportunity%20%2F%20Collaboration%20—%20Keshav%20Singh',
-    external: false,
+    description:
+      'Send a direct email for hiring, NetOps roles, or project collaboration.',
+    href: 'https://mail.google.com/mail/?view=cm&fs=1&to=keshavsin16@gmail.com&su=Opportunity%20%2F%20Collaboration%20-%20Keshav%20Singh',
+    external: true,
     accent: 'cyan',
     iconType: 'mail',
   },
@@ -120,8 +25,9 @@ const CONNECT_CHANNELS = [
     id: 'linkedin',
     label: 'LINKEDIN // CAREER NETWORK',
     title: 'linkedin.com/in/keshav-singh',
-    description: 'Connect for full-time roles, internships, and engineering updates.',
-    href: 'https://linkedin.com/in/keshav-singh',
+    description:
+      'Connect for full-time roles, internships, and engineering updates.',
+    href: 'https://www.linkedin.com/in/keshav-singh-947752378/',
     external: true,
     accent: 'emerald',
     iconType: 'linkedin',
@@ -140,7 +46,8 @@ const CONNECT_CHANNELS = [
     id: 'github',
     label: 'GITHUB // SOURCE & REPOS',
     title: 'github.com/keshav2446',
-    description: 'Inspect full-stack repositories, web apps, and code architectures.',
+    description:
+      'Inspect full-stack repositories, web apps, and code architectures.',
     href: 'https://github.com/keshav2446',
     external: true,
     accent: 'emerald',
@@ -150,12 +57,7 @@ const CONNECT_CHANNELS = [
 
 function GitHubIcon({ className = 'w-5 h-5' }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-    >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
       <path
         fillRule="evenodd"
         clipRule="evenodd"
@@ -167,12 +69,7 @@ function GitHubIcon({ className = 'w-5 h-5' }) {
 
 function LinkedInIcon({ className = 'w-5 h-5' }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-    >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
       <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
     </svg>
   );
@@ -237,172 +134,19 @@ function MagneticButton({ children, className = '' }) {
   );
 }
 
-function SkillMatrixCard({ category, index }) {
-  const Icon = category.icon;
-  const isEmerald = category.accent === 'emerald';
-
-  const mouseX = useMotionValue(-300);
-  const mouseY = useMotionValue(-300);
-
-  const glowColor = isEmerald
-    ? 'rgba(16, 185, 129, 0.14)'
-    : 'rgba(0, 240, 255, 0.14)';
-
-  const radialGlow = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, ${glowColor}, transparent 70%)`;
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(-300);
-    mouseY.set(-300);
-  };
-
-  return (
-    <motion.div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{
-        duration: 0.5,
-        delay: index * 0.08,
-        ease: [0.16, 1, 0.3, 1],
-      }}
-      className="group relative rounded-2xl border border-white/10 bg-[#0A0B10]/85 backdrop-blur-xl p-6 sm:p-7 overflow-hidden transition-colors duration-300 hover:border-white/20 shadow-[0_20px_60px_-25px_rgba(0,0,0,0.85)]"
-    >
-      <motion.div
-        style={{ background: radialGlow }}
-        className="pointer-events-none absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-      />
-
-      <div
-        className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${
-          isEmerald ? 'via-[#10B981]/50' : 'via-[#00F0FF]/50'
-        } to-transparent`}
-      />
-
-      <div className="relative z-10 space-y-6">
-        <div className="flex items-start justify-between gap-4">
-          <div className="space-y-1.5">
-            <span
-              className={`font-mono-code text-[11px] font-semibold tracking-widest uppercase block ${
-                isEmerald ? 'text-[#10B981]' : 'text-[#00F0FF]'
-              }`}
-            >
-              {category.code}
-            </span>
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
-              {category.title}
-            </h3>
-          </div>
-
-          <div
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
-              isEmerald
-                ? 'border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981]'
-                : 'border-[#00F0FF]/35 bg-[#00F0FF]/10 text-[#00F0FF]'
-            }`}
-          >
-            <Icon className="w-5 h-5" />
-          </div>
-        </div>
-
-        <div className="space-y-3.5">
-          {category.skills.map((skill, idx) => (
-            <div key={skill.name} className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
-                <div className="flex items-center gap-2 text-slate-200 font-medium">
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      isEmerald
-                        ? 'bg-[#10B981] shadow-[0_0_8px_#10B981]'
-                        : 'bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]'
-                    }`}
-                  />
-                  <span>{skill.name}</span>
-                </div>
-                <span className="font-mono-code text-[10px] tracking-wider text-slate-500">
-                  {skill.status}
-                </span>
-              </div>
-
-              <div className="h-1.5 w-full rounded-full bg-white/[0.06] overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${skill.level}%` }}
-                  viewport={{ once: true, amount: 0.5 }}
-                  transition={{
-                    duration: 0.9,
-                    delay: 0.1 + idx * 0.05,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className={`h-full rounded-full ${
-                    isEmerald
-                      ? 'bg-gradient-to-r from-[#10B981] to-[#00F0FF]'
-                      : 'bg-gradient-to-r from-[#00F0FF] to-[#10B981]'
-                  }`}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-function TechMarquee() {
-  return (
-    <div className="relative mt-12 overflow-hidden py-4 border-y border-white/10 bg-white/[0.015]">
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-32 bg-gradient-to-r from-[#050507] to-transparent z-10" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-32 bg-gradient-to-l from-[#050507] to-transparent z-10" />
-
-      <motion.div
-        animate={{ x: ['0%', '-50%'] }}
-        transition={{
-          repeat: Infinity,
-          duration: 32,
-          ease: 'linear',
-        }}
-        className="flex w-max items-center gap-4"
-      >
-        {[...MARQUEE_STACK, ...MARQUEE_STACK].map((item, idx) => (
-          <span
-            key={`${item}-${idx}`}
-            className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0A0B10]/90 px-4 py-2 font-mono-code text-xs font-medium text-slate-400 transition-all duration-300 hover:border-[#00F0FF]/60 hover:text-[#00F0FF] hover:shadow-[0_0_20px_-6px_rgba(0,240,255,0.6)] cursor-default whitespace-nowrap"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-slate-600" />
-            {item}
-          </span>
-        ))}
-      </motion.div>
-    </div>
-  );
-}
-
-export default function SkillsContactFooter() {
+export default function ContactSection() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="relative w-full bg-[#050507] text-slate-100 overflow-hidden">
+    <div className="relative min-h-screen w-full bg-[#050507] text-slate-100 overflow-hidden flex flex-col justify-between">
       <div className="pointer-events-none absolute top-24 -right-40 h-[420px] w-[420px] rounded-full bg-[#00F0FF]/[0.06] blur-[130px]" />
       <div className="pointer-events-none absolute bottom-40 -left-40 h-[420px] w-[420px] rounded-full bg-[#10B981]/[0.06] blur-[130px]" />
 
-     
-
-      {/* ========================================================= */}
-      {/* SECTION 2: WANT TO CONNECT OR HIRE ME? HUB                */}
-      {/* ========================================================= */}
       <section
         id="contact"
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-24"
+        className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 pt-20 pb-20"
       >
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -415,7 +159,7 @@ export default function SkillsContactFooter() {
             <div className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/25 bg-[#10B981]/[0.06] px-3.5 py-1">
               <Terminal className="w-3.5 h-3.5 text-[#10B981]" />
               <span className="font-mono-code text-[11px] font-semibold tracking-widest uppercase text-[#10B981]">
-                06 // CONNECT OR HIRE ME
+                CONNECT OR HIRE ME
               </span>
             </div>
 
@@ -440,7 +184,6 @@ export default function SkillsContactFooter() {
           </p>
         </motion.div>
 
-        {/* Enhanced 2x2 Direct Channel Cards (No Dummy Form, No Phone Number) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
           {CONNECT_CHANNELS.map((channel, index) => {
             const isEmerald = channel.accent === 'emerald';
@@ -502,7 +245,9 @@ export default function SkillsContactFooter() {
                         : 'text-slate-300 group-hover:text-[#00F0FF]'
                     }`}
                   >
-                    {channel.id === 'gmail' ? 'Compose Email' : `Open ${channel.id.charAt(0).toUpperCase() + channel.id.slice(1)}`}
+                    {channel.id === 'gmail'
+                      ? 'Compose Email'
+                      : `Open ${channel.id.charAt(0).toUpperCase() + channel.id.slice(1)}`}
                   </span>
                   {channel.external ? (
                     <ExternalLink className="w-4 h-4 text-slate-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -516,19 +261,16 @@ export default function SkillsContactFooter() {
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* SECTION 3: MINIMAL CYBER FOOTER                           */}
-      {/* ========================================================= */}
-      <footer className="relative z-10 mt-4">
+      <footer className="relative z-10 mt-auto">
         <div className="h-px w-full bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left space-y-1.5">
             <div className="font-mono-code text-sm font-bold tracking-wider text-white">
-              KS <span className="text-[#00F0FF]">//</span> NETDEVOPS
+              <span className="text-[#00F0FF]">//</span> KESHAV SINGH
             </div>
             <p className="text-xs text-slate-500">
-              © 2026 Keshav Singh. Engineered with React & Framer Motion.
+              © 2026 Keshav Singh. All rights reserved.
             </p>
           </div>
 

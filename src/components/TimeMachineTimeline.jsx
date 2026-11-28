@@ -6,14 +6,14 @@ const STORY_MILESTONES = [
   {
     id: '2026',
     year: '2026',
-    dateRange: 'JAN 2026 – PRESENT',
-    role: 'NetDevOps & CCNP Enterprise Track',
-    org: 'Cisco Certified (CCNA 200-301) • EVE-NG Labs',
+    dateRange: 'AUG 2026 – PRESENT',
+    role: 'Network Engineering & CCNP Track',
+    org: 'CCNA (200-301) Certified • Network Bulls & EVE-NG Labs',
     location: 'India',
     bullets: [
-      'Earned Cisco CCNA (200-301) certification and began mastering CCNP Enterprise (ENCOR & ENARSI).',
-      'Building multi-router failover topologies in EVE-NG with OSPF, BGP, route summarization, and security.',
-      'Advancing along a 9-step roadmap toward CCIE Security V6.1, AWS Cloud Security, Palo Alto & FortiGate.',
+      'Completed CCNA (200-301) training at Network Bulls and earned Cisco CCNA certification; currently pursuing CCNP Enterprise (ENCOR).',
+      'Configuring multi-router topologies in EVE-NG covering OSPF, BGP, route summarization, conditional routing, and IP SLA failover.',
+      'Sharing visual networking and cybersecurity breakdowns on @zeni.security while progressing toward CCIE Security and AWS Cloud.',
     ],
   },
   {
@@ -24,9 +24,9 @@ const STORY_MILESTONES = [
     org: 'Zidio Development',
     location: 'Remote',
     bullets: [
-      'Engineered an end-to-end Excel Analytics Platform with React.js, Node.js, Express.js, and MongoDB.',
-      'Built automated spreadsheet parsing APIs and interactive chart dashboards for real-time reporting.',
-      'Shipped the Photographers Platform with city/date discovery, subscriptions, and JWT admin controls.',
+      'Engineered an end-to-end Excel Analytics Platform using React.js, Node.js, Express.js, and MongoDB.',
+      'Built automated spreadsheet parsing APIs and interactive chart dashboards for real-time data reporting.',
+      'Shipped the Photographers Platform with city/date discovery, subscription tiers, and JWT-secured admin controls.',
     ],
   },
   {
@@ -37,21 +37,21 @@ const STORY_MILESTONES = [
     org: 'GeeksforGeeks',
     location: 'Noida',
     bullets: [
-      'Developed production full-stack applications and reusable React UI architecture.',
-      'Optimized frontend rendering and bundle performance, improving page load time by 25%.',
-      'Built a deep-learning Forest Fire Detection System using Python, TensorFlow, OpenCV, and Tkinter.',
+      'Developed production full-stack web applications with reusable React.js UI components and RESTful APIs.',
+      'Optimized frontend rendering and MongoDB queries, improving page load performance by 25%.',
+      'Built a real-time Forest Fire Detection System using Python, TensorFlow, OpenCV, and Tkinter.',
     ],
   },
   {
     id: '2021',
     year: '2021',
     dateRange: 'AUG 2021 – MAY 2025',
-    role: 'B.Tech, Computer Science',
+    role: 'B.Tech, Computer Science & Engineering',
     org: 'Moradabad Institute of Technology',
     location: 'Moradabad, UP',
     bullets: [
-      'Four years of computer science engineering grounded in data structures, networking, and full-stack code.',
-      'Graduated in 2025 with production internship experience across MERN and cloud-ready architectures.',
+      'Completed B.Tech in CSE with a strong focus on computer networks, data structures, and full-stack software engineering.',
+      'Earned CLA: Programming Essentials in C through Cisco Networking Academy (Dec 2022) and completed two industry internships.',
     ],
   },
   {
@@ -59,11 +59,11 @@ const STORY_MILESTONES = [
     year: '2018',
     dateRange: 'AUG 2018 – MAY 2021',
     role: 'Diploma in Engineering',
-    org: 'Technical Foundation Track',
+    org: 'Polytechnic / Technical Foundation',
     location: 'India',
     bullets: [
-      'Built hands-on systems engineering fundamentals and problem-solving discipline.',
-      'Laid the groundwork for bridging low-level infrastructure with modern software development.',
+      'Built hands-on engineering fundamentals, core computing concepts, and practical troubleshooting skills.',
+      'Established the technical base that later bridged low-level network infrastructure with modern web development.',
     ],
   },
 ];
@@ -138,7 +138,7 @@ export default function TimeMachineTimeline() {
               </AnimatePresence>
             </div>
 
-            {/* Active Date Range + Progress Bar + Counter (matching video) */}
+            {/* Active Date Range + Progress Bar + Counter */}
             <div className="space-y-3 max-w-xs">
               <div className="font-mono-code text-xs font-semibold tracking-widest uppercase text-[#00F0FF]">
                 {activeMilestone.dateRange}

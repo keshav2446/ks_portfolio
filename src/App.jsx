@@ -7,34 +7,45 @@ import PortalDoors from './components/PortalDoors';
 import TimeMachineTimeline from './components/TimeMachineTimeline';
 import AboutRoadmap from './components/AboutRoadmap';
 import ExperienceProjects from './components/ExperienceProjects';
-import SkillsContactFooter from './components/SkillsContactFooter';
+import SkillsSection from './components/SkillsSection';
+import ContactSection from './components/ContactSection';
 
 export default function App() {
   // Show intro cover on initial load; user enters portfolio hub via LAUNCH
   const [showIntro, setShowIntro] = useState(true);
 
   // null = Main Hub (Hero + 4 Doors + Year Timeline)
-  // 'projects' | 'certifications' | 'experience' | 'contact' = Inside that Door
+  // 'projects' | 'certifications' | 'experience' | 'skills' | 'contact' = Inside that Door
   const [activeDoor, setActiveDoor] = useState(null);
 
+  const clearUrlHash = () => {
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  };
+
   const handleLaunchPortfolio = () => {
+    clearUrlHash();
     setActiveDoor(null);
     setShowIntro(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleReplayIntro = () => {
+    clearUrlHash();
     setActiveDoor(null);
     window.scrollTo({ top: 0, behavior: 'instant' });
     setShowIntro(true);
   };
 
   const handleOpenDoor = (doorId) => {
+    clearUrlHash();
     setActiveDoor(doorId);
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleBackToDoors = () => {
+    clearUrlHash();
     setActiveDoor(null);
     setTimeout(() => {
       const doorsSection = document.getElementById('architecture');
@@ -94,26 +105,27 @@ export default function App() {
             {/* 3. "Let's go back in time." Sticky Year Timeline */}
             <TimeMachineTimeline />
 
-            {/* 4. Compact Bottom CTA & Footer */}
+            {/* 4. Compact Bottom CTA */}
             <section
               id="contact"
               className="relative max-w-7xl mx-auto px-4 sm:px-6 py-24 border-t border-white/10"
             >
-              <div className="rounded-3xl border border-white/10 bg-[#0A0B10]/85 backdrop-blur-xl p-8 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+              <div className="rounded-3xl border border-cyan-400/20 bg-[#0A0B10]/85 backdrop-blur-xl p-8 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-[0_25px_70px_rgba(0,0,0,0.8)]">
                 <div className="space-y-3 max-w-2xl">
                   <div className="inline-flex items-center gap-2 font-mono-code text-xs text-[#10B981]">
                     <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse" />
                     <span>AVAILABLE FOR NETOPS & FULL-STACK ROLES</span>
                   </div>
                   <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white leading-tight">
-                    Got a role or architecture?{' '}
+                    Want to{' '}
                     <span className="bg-gradient-to-r from-[#00F0FF] to-[#10B981] bg-clip-text text-transparent">
-                      Let's build it together.
+                      connect or hire me?
                     </span>
                   </h2>
                   <p className="text-sm sm:text-base text-slate-400">
-                    Open Gate 04 to access my full Skills Matrix, one-click
-                    contact coordinates, and encrypted transmission terminal.
+                    Connect directly via Gmail, LinkedIn, Instagram
+                    (@zeni.security), or GitHub for networking, security, and
+                    full-stack opportunities.
                   </p>
                 </div>
 
@@ -149,10 +161,11 @@ export default function App() {
             className="min-h-screen bg-[#050507] pb-24"
           >
             {/* Render the dedicated module for the opened door */}
-            {activeDoor === 'projects' && <ExperienceProjects />}
+            {activeDoor === 'projects' && <ExperienceProjects view="projects" />}
             {activeDoor === 'certifications' && <AboutRoadmap />}
-            {activeDoor === 'experience' && <ExperienceProjects />}
-            {activeDoor === 'contact' && <SkillsContactFooter />}
+            {activeDoor === 'experience' && <ExperienceProjects view="experience" />}
+            {activeDoor === 'skills' && <SkillsSection />}
+            {activeDoor === 'contact' && <ContactSection />}
 
             {/* Floating "← Back to the doors" Button */}
             <motion.button

@@ -81,7 +81,7 @@ const PROJECTS = [
       'Modular, scalable backend architecture engineered for real-time booking and chat expansion.',
     ],
     tech: ['React.js', 'Node.js', 'MongoDB', 'JWT Auth'],
-    githubUrl: 'https://github.com/',
+    githubUrl: 'https://github.com/keshav2446',
     liveUrl: '#',
   },
   {
@@ -102,7 +102,7 @@ const PROJECTS = [
       'Structured MongoDB persistence layer enabling fast historical dataset querying.',
     ],
     tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
-    githubUrl: 'https://github.com/',
+    githubUrl: 'https://github.com/keshav2446',
     liveUrl: '#',
   },
   {
@@ -123,7 +123,7 @@ const PROJECTS = [
       'Optimized frame-processing loop for low-latency continuous monitoring.',
     ],
     tech: ['Python', 'TensorFlow', 'OpenCV', 'Tkinter'],
-    githubUrl: 'https://github.com/',
+    githubUrl: 'https://github.com/keshav2446',
     liveUrl: '#',
   },
   {
@@ -144,23 +144,174 @@ const PROJECTS = [
       'Validated end-to-end reachability, convergence behavior, and secure network segmentation.',
     ],
     tech: ['Cisco IOS', 'EVE-NG', 'Routing & Switching', 'CCNP Labs'],
-    githubUrl: 'https://github.com/',
+    githubUrl: 'https://github.com/keshav2446',
     liveUrl: '#',
   },
 ];
 
-/**
- * Interactive 3D Tilt Spotlight Project Card
- */
+function ExperienceTimelineSection() {
+  const timelineRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 65%'],
+  });
+
+  const smoothBeamProgress = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
+  const beamScaleY = useTransform(smoothBeamProgress, [0, 1], [0, 1]);
+
+  return (
+    <section
+      id="experience"
+      className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-24"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.5 }}
+        className="mb-14 space-y-3"
+      >
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#00F0FF]/25 bg-[#00F0FF]/[0.06] px-3.5 py-1">
+          <Briefcase className="w-3.5 h-3.5 text-[#00F0FF]" />
+          <span className="font-mono-code text-[11px] font-semibold tracking-widest uppercase text-[#00F0FF]">
+            03 // MISSION LOGS
+          </span>
+        </div>
+        <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+          Industry{' '}
+          <span className="bg-gradient-to-r from-[#00F0FF] to-[#10B981] bg-clip-text text-transparent">
+            Experience Timeline
+          </span>
+        </h2>
+        <p className="max-w-2xl text-sm sm:text-base text-slate-400">
+          Production full-stack engineering internships focused on scalable MERN
+          systems, API latency reduction, and high-performance React UIs.
+        </p>
+      </motion.div>
+
+      <div ref={timelineRef} className="relative pl-8 sm:pl-12 space-y-10">
+        <div className="absolute left-[11px] sm:left-[15px] top-2 bottom-2 w-[2px] bg-white/10 rounded-full" />
+
+        <motion.div
+          style={{ scaleY: beamScaleY, transformOrigin: 'top' }}
+          className="absolute left-[11px] sm:left-[15px] top-2 bottom-2 w-[2px] rounded-full bg-gradient-to-b from-[#00F0FF] via-[#10B981] to-[#00F0FF] shadow-[0_0_16px_rgba(0,240,255,0.85)]"
+        />
+
+        {EXPERIENCE_LOGS.map((item, idx) => {
+          const isCyan = item.accent === 'cyan';
+          return (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{
+                duration: 0.55,
+                delay: idx * 0.1,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="relative"
+            >
+              <span
+                className={`absolute -left-8 sm:-left-12 top-7 flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center rounded-full border bg-[#050507] ${
+                  isCyan
+                    ? 'border-[#00F0FF] shadow-[0_0_18px_rgba(0,240,255,0.65)]'
+                    : 'border-[#10B981] shadow-[0_0_18px_rgba(16,185,129,0.65)]'
+                }`}
+              >
+                <span
+                  className={`h-2.5 w-2.5 rounded-full ${
+                    isCyan ? 'bg-[#00F0FF]' : 'bg-[#10B981]'
+                  }`}
+                />
+              </span>
+
+              <div className="rounded-2xl border border-white/10 bg-[#0A0B10]/85 backdrop-blur-xl p-6 sm:p-8 hover:border-white/20 transition-colors shadow-[0_20px_60px_-25px_rgba(0,0,0,0.85)]">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono-code text-[11px] font-semibold tracking-wider ${
+                      isCyan
+                        ? 'border-[#00F0FF]/35 bg-[#00F0FF]/10 text-[#00F0FF]'
+                        : 'border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981]'
+                    }`}
+                  >
+                    <Terminal className="w-3 h-3" />
+                    {item.code}
+                  </span>
+
+                  <div className="flex flex-wrap items-center gap-4 font-mono-code text-xs text-slate-400">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5 text-[#00F0FF]" />
+                      {item.period}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-[#10B981]" />
+                      {item.location}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mb-5">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+                    {item.company}
+                  </h3>
+                  <p
+                    className={`font-mono-code text-sm font-medium mt-0.5 ${
+                      isCyan ? 'text-[#00F0FF]' : 'text-[#10B981]'
+                    }`}
+                  >
+                    {item.role}
+                  </p>
+                </div>
+
+                <ul className="space-y-2.5 mb-6">
+                  {item.highlights.map((bullet) => (
+                    <li
+                      key={bullet}
+                      className="flex items-start gap-3 text-sm text-slate-300 leading-relaxed"
+                    >
+                      <span
+                        className={`mt-2 h-1.5 w-1.5 rounded-full shrink-0 ${
+                          isCyan ? 'bg-[#00F0FF]' : 'bg-[#10B981]'
+                        }`}
+                      />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
+                  {item.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1 font-mono-code text-xs text-slate-200 hover:border-[#00F0FF]/40 hover:text-[#00F0FF] transition-colors"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function ProjectSpotlightCard({ project, onSelect }) {
   const cardRef = useRef(null);
   const Icon = project.icon;
 
-  // Cursor Spotlight Coordinates
   const mouseX = useMotionValue(-300);
   const mouseY = useMotionValue(-300);
 
-  // Normalized 3D Tilt Coordinates
   const normX = useMotionValue(0.5);
   const normY = useMotionValue(0.5);
 
@@ -229,13 +380,11 @@ function ProjectSpotlightCard({ project, onSelect }) {
         transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
         className="group relative h-full rounded-2xl border border-white/10 bg-[#0A0B10]/85 backdrop-blur-xl p-6 sm:p-7 overflow-hidden cursor-pointer transition-colors duration-300 hover:border-white/25 shadow-[0_20px_60px_-25px_rgba(0,0,0,0.85)] flex flex-col justify-between"
       >
-        {/* Cursor-Tracking Radial Spotlight */}
         <motion.div
           style={{ background: radialGlow }}
           className="pointer-events-none absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         />
 
-        {/* Glowing Corner Accents on Hover */}
         <span
           className={`pointer-events-none absolute top-0 right-0 h-8 w-8 border-t-2 border-r-2 rounded-tr-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${cornerBorderColor}`}
         />
@@ -243,9 +392,7 @@ function ProjectSpotlightCard({ project, onSelect }) {
           className={`pointer-events-none absolute bottom-0 left-0 h-8 w-8 border-b-2 border-l-2 rounded-bl-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${cornerBorderColor}`}
         />
 
-        {/* Top Content */}
         <div className="relative z-10 space-y-5">
-          {/* Header Row */}
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div
@@ -268,7 +415,6 @@ function ProjectSpotlightCard({ project, onSelect }) {
             </span>
           </div>
 
-          {/* Title & Tagline */}
           <div className="space-y-2">
             <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-[#00F0FF] transition-colors">
               {project.title}
@@ -282,7 +428,6 @@ function ProjectSpotlightCard({ project, onSelect }) {
           </div>
         </div>
 
-        {/* Footer: Tech Stack Pills + Inspect Trigger */}
         <div className="relative z-10 mt-6 pt-5 border-t border-white/10 space-y-4">
           <div className="flex flex-wrap gap-2">
             {project.tech.map((item) => (
@@ -310,9 +455,6 @@ function ProjectSpotlightCard({ project, onSelect }) {
   );
 }
 
-/**
- * Glassmorphic Project Detail Modal
- */
 function ProjectDetailModal({ project, onClose }) {
   useEffect(() => {
     if (!project) return;
@@ -347,11 +489,9 @@ function ProjectDetailModal({ project, onClose }) {
         transition={{ type: 'spring', stiffness: 300, damping: 25 }}
         className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#0A0B10]/95 backdrop-blur-2xl shadow-[0_30px_100px_rgba(0,0,0,0.9),0_0_50px_-15px_rgba(0,240,255,0.25)]"
       >
-        {/* Top Glowing Accent Line */}
         <div className="sticky top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#00F0FF] via-[#10B981] to-[#00F0FF] z-20" />
 
         <div className="p-6 sm:p-8 space-y-6">
-          {/* Modal Header */}
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#00F0FF]/35 bg-[#00F0FF]/10 text-[#00F0FF]">
@@ -383,7 +523,6 @@ function ProjectDetailModal({ project, onClose }) {
             </button>
           </div>
 
-          {/* Tagline & Summary */}
           <div className="space-y-2 border-y border-white/10 py-5">
             <p className="text-sm sm:text-base font-semibold text-[#10B981]">
               {project.tagline}
@@ -393,10 +532,9 @@ function ProjectDetailModal({ project, onClose }) {
             </p>
           </div>
 
-          {/* Architecture Highlights */}
           <div className="space-y-3">
             <div className="font-mono-code text-xs font-semibold uppercase tracking-widest text-[#00F0FF]">
-              Architecture &amp; Engineering Highlights
+              Architecture & Engineering Highlights
             </div>
             <ul className="space-y-2.5">
               {project.highlights.map((point) => (
@@ -411,10 +549,9 @@ function ProjectDetailModal({ project, onClose }) {
             </ul>
           </div>
 
-          {/* Tech Stack */}
           <div className="space-y-3">
             <div className="font-mono-code text-xs font-semibold uppercase tracking-widest text-slate-400">
-              Tech Stack &amp; Tools
+              Tech Stack & Tools
             </div>
             <div className="flex flex-wrap gap-2">
               {project.tech.map((item) => (
@@ -428,7 +565,6 @@ function ProjectDetailModal({ project, onClose }) {
             </div>
           </div>
 
-          {/* Action Buttons */}
           <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
             <a
               href={project.githubUrl}
@@ -436,7 +572,7 @@ function ProjectDetailModal({ project, onClose }) {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-2.5 text-sm font-semibold text-white hover:border-[#00F0FF]/50 hover:bg-[#00F0FF]/10 transition-all"
             >
-              <Github className="w-4 h-4 text-[#00F0FF]" />
+              <Code2 className="w-4 h-4 text-[#00F0FF]" />
               <span>Source Code</span>
             </a>
             <a
@@ -455,273 +591,103 @@ function ProjectDetailModal({ project, onClose }) {
   );
 }
 
-/**
- * Main Module 3 Component: Experience Timeline + Interactive 3D Projects
- */
-export default function ExperienceProjects() {
-  const timelineRef = useRef(null);
+export default function ExperienceProjects({ view = 'all' }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
-
-  // Scroll-Linked Vertical Laser Beam
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 75%', 'end 65%'],
-  });
-
-  const smoothBeamProgress = useSpring(scrollYProgress, {
-    stiffness: 160,
-    damping: 28,
-    restDelta: 0.001,
-  });
-
-  const beamScaleY = useTransform(smoothBeamProgress, [0, 1], [0, 1]);
 
   const filteredProjects = PROJECTS.filter((project) =>
     activeCategory === 'All' ? true : project.category === activeCategory
   );
 
   return (
-    <div className="relative w-full bg-[#050507] text-slate-100 overflow-hidden">
-      {/* Subtle Ambient Glows */}
+    <div className="relative min-h-screen w-full bg-[#050507] text-slate-100 overflow-hidden">
       <div className="pointer-events-none absolute top-32 -left-40 h-[420px] w-[420px] rounded-full bg-[#00F0FF]/[0.06] blur-[130px]" />
       <div className="pointer-events-none absolute bottom-32 -right-40 h-[420px] w-[420px] rounded-full bg-[#10B981]/[0.06] blur-[130px]" />
 
-      {/* ========================================================= */}
-      {/* SECTION 1: SCROLL-LINKED EXPERIENCE TIMELINE              */}
-      {/* ========================================================= */}
-      <section
-        id="experience"
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-20"
-      >
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5 }}
-          className="mb-14 space-y-3"
+      {(view === 'all' || view === 'experience') && (
+        <ExperienceTimelineSection />
+      )}
+
+      {(view === 'all' || view === 'projects') && (
+        <section
+          id="projects"
+          className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-28"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#00F0FF]/25 bg-[#00F0FF]/[0.06] px-3.5 py-1">
-            <Briefcase className="w-3.5 h-3.5 text-[#00F0FF]" />
-            <span className="font-mono-code text-[11px] font-semibold tracking-widest uppercase text-[#00F0FF]">
-              03 // MISSION LOGS
-            </span>
-          </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
-            Industry{' '}
-            <span className="bg-gradient-to-r from-[#00F0FF] to-[#10B981] bg-clip-text text-transparent">
-              Experience Timeline
-            </span>
-          </h2>
-          <p className="max-w-2xl text-sm sm:text-base text-slate-400">
-            Production full-stack engineering internships focused on scalable
-            MERN systems, API latency reduction, and high-performance React UIs.
-          </p>
-        </motion.div>
-
-        {/* Scroll-Linked Vertical Timeline Container */}
-        <div ref={timelineRef} className="relative pl-8 sm:pl-12 space-y-10">
-          {/* Static Track Line */}
-          <div className="absolute left-[11px] sm:left-[15px] top-2 bottom-2 w-[2px] bg-white/10 rounded-full" />
-
-          {/* Glowing Animated Laser Beam */}
-          <motion.div
-            style={{ scaleY: beamScaleY, transformOrigin: 'top' }}
-            className="absolute left-[11px] sm:left-[15px] top-2 bottom-2 w-[2px] rounded-full bg-gradient-to-b from-[#00F0FF] via-[#10B981] to-[#00F0FF] shadow-[0_0_16px_rgba(0,240,255,0.85)]"
-          />
-
-          {EXPERIENCE_LOGS.map((item, idx) => {
-            const isCyan = item.accent === 'cyan';
-            return (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.55,
-                  delay: idx * 0.1,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="relative"
-              >
-                {/* Glowing Timeline Node */}
-                <span
-                  className={`absolute -left-8 sm:-left-12 top-7 flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center rounded-full border bg-[#050507] ${
-                    isCyan
-                      ? 'border-[#00F0FF] shadow-[0_0_18px_rgba(0,240,255,0.65)]'
-                      : 'border-[#10B981] shadow-[0_0_18px_rgba(16,185,129,0.65)]'
-                  }`}
-                >
-                  <span
-                    className={`h-2.5 w-2.5 rounded-full ${
-                      isCyan ? 'bg-[#00F0FF]' : 'bg-[#10B981]'
-                    }`}
-                  />
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5 }}
+              className="space-y-3"
+            >
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/25 bg-[#10B981]/[0.06] px-3.5 py-1">
+                <Layers className="w-3.5 h-3.5 text-[#10B981]" />
+                <span className="font-mono-code text-[11px] font-semibold tracking-widest uppercase text-[#10B981]">
+                  01 // DEPLOYED ARCHITECTURES
                 </span>
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+                Featured{' '}
+                <span className="bg-gradient-to-r from-[#10B981] to-[#00F0FF] bg-clip-text text-transparent">
+                  3D Project Matrix
+                </span>
+              </h2>
+              <p className="max-w-2xl text-sm sm:text-base text-slate-400">
+                Hover to explore cursor-tracked telemetry and click any card to
+                open the full architecture breakdown.
+              </p>
+            </motion.div>
 
-                {/* Experience Glass Card */}
-                <div className="rounded-2xl border border-white/10 bg-[#0A0B10]/85 backdrop-blur-xl p-6 sm:p-8 hover:border-white/20 transition-colors shadow-[0_20px_60px_-25px_rgba(0,0,0,0.85)]">
-                  {/* Top Meta Row */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono-code text-[11px] font-semibold tracking-wider ${
-                        isCyan
-                          ? 'border-[#00F0FF]/35 bg-[#00F0FF]/10 text-[#00F0FF]'
-                          : 'border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981]'
-                      }`}
-                    >
-                      <Terminal className="w-3 h-3" />
-                      {item.code}
-                    </span>
-
-                    <div className="flex flex-wrap items-center gap-4 font-mono-code text-xs text-slate-400">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-[#00F0FF]" />
-                        {item.period}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-[#10B981]" />
-                        {item.location}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Role & Company */}
-                  <div className="mb-5">
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
-                      {item.company}
-                    </h3>
-                    <p
-                      className={`font-mono-code text-sm font-medium mt-0.5 ${
-                        isCyan ? 'text-[#00F0FF]' : 'text-[#10B981]'
-                      }`}
-                    >
-                      {item.role}
-                    </p>
-                  </div>
-
-                  {/* Bullet Highlights */}
-                  <ul className="space-y-2.5 mb-6">
-                    {item.highlights.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="flex items-start gap-3 text-sm text-slate-300 leading-relaxed"
-                      >
-                        <span
-                          className={`mt-2 h-1.5 w-1.5 rounded-full shrink-0 ${
-                            isCyan ? 'bg-[#00F0FF]' : 'bg-[#10B981]'
-                          }`}
-                        />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Tech Pills */}
-                  <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
-                    {item.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1 font-mono-code text-xs text-slate-200 hover:border-[#00F0FF]/40 hover:text-[#00F0FF] transition-colors"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* SECTION 2: INTERACTIVE 3D PROJECTS SHOWCASE               */}
-      {/* ========================================================= */}
-      <section
-        id="projects"
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-28"
-      >
-        {/* Header + Filter Tabs */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5 }}
-            className="space-y-3"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/25 bg-[#10B981]/[0.06] px-3.5 py-1">
-              <Layers className="w-3.5 h-3.5 text-[#10B981]" />
-              <span className="font-mono-code text-[11px] font-semibold tracking-widest uppercase text-[#10B981]">
-                04 // DEPLOYED ARCHITECTURES
-              </span>
+            <div className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-[#0A0B10]/90 p-1.5 backdrop-blur-xl self-start lg:self-auto">
+              {PROJECT_CATEGORIES.map((category) => {
+                const isActive = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setActiveCategory(category)}
+                    className={`relative px-3.5 py-2 rounded-lg font-mono-code text-xs font-semibold transition-colors cursor-pointer ${
+                      isActive
+                        ? 'text-[#050507]'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="projects-filter-pill"
+                        transition={{
+                          type: 'spring',
+                          stiffness: 380,
+                          damping: 30,
+                        }}
+                        className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#00F0FF] to-[#10B981]"
+                      />
+                    )}
+                    <span className="relative z-10">{category}</span>
+                  </button>
+                );
+              })}
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
-              Featured{' '}
-              <span className="bg-gradient-to-r from-[#10B981] to-[#00F0FF] bg-clip-text text-transparent">
-                3D Project Matrix
-              </span>
-            </h2>
-            <p className="max-w-2xl text-sm sm:text-base text-slate-400">
-              Hover to explore cursor-tracked telemetry and click any card to
-              open the full architecture breakdown.
-            </p>
-          </motion.div>
-
-          {/* Category Filter Tabs */}
-          <div className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-[#0A0B10]/90 p-1.5 backdrop-blur-xl self-start lg:self-auto">
-            {PROJECT_CATEGORIES.map((category) => {
-              const isActive = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className={`relative px-3.5 py-2 rounded-lg font-mono-code text-xs font-semibold transition-colors cursor-pointer ${
-                    isActive
-                      ? 'text-[#050507]'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="projects-filter-pill"
-                      transition={{
-                        type: 'spring',
-                        stiffness: 380,
-                        damping: 30,
-                      }}
-                      className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#00F0FF] to-[#10B981]"
-                    />
-                  )}
-                  <span className="relative z-10">{category}</span>
-                </button>
-              );
-            })}
           </div>
-        </div>
 
-        {/* 2-Column Responsive 3D Spotlight Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <ProjectSpotlightCard
-                key={project.id}
-                project={project}
-                onSelect={setSelectedProject}
-              />
-            ))}
-          </AnimatePresence>
-        </motion.div>
-      </section>
+          <motion.div
+            layout
+            className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+          >
+            <AnimatePresence mode="popLayout">
+              {filteredProjects.map((project) => (
+                <ProjectSpotlightCard
+                  key={project.id}
+                  project={project}
+                  onSelect={setSelectedProject}
+                />
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </section>
+      )}
 
-      {/* Glassmorphic Project Detail Modal */}
       <AnimatePresence>
         {selectedProject && (
           <ProjectDetailModal
