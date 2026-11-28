@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #050507;
+  --accent-cyan: #00F0FF;
+  --accent-emerald: #10B981;
+  --accent-magenta: #FF006E;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050507;
+  color: #f8fafc;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #050507;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(0, 240, 255, 0.25);
+  color: #00F0FF;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ================= TRUE 3D UTILITIES ================= */
+.perspective-container {
+  perspective: 1400px;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* ================= 3D MOVING CYBER FLOOR ================= */
+.cyber-floor-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 680px;
+  pointer-events: none;
+}
+
+.cyber-floor-plane {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -45%;
+  height: 115%;
+  transform-origin: center top;
+  transform: rotateX(70deg);
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.22) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: cyber-floor-fly 2.4s linear infinite;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.9) 35%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.9) 35%, black 100%);
+  will-change: background-position;
+}
+
+@keyframes cyber-floor-fly {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 0px 56px;
+  }
+}
+
+/* ================= RGB SPLIT HACKER GLITCH ================= */
+.rgb-glitch-text {
+  position: relative;
+  display: inline-block;
+  text-shadow:
+    -2px 0 rgba(0, 240, 255, 0.35),
+    2px 0 rgba(255, 0, 110, 0.3);
+}
+
+.rgb-glitch-text::before,
+.rgb-glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.rgb-glitch-active::before,
+.rgb-glitch-text:hover::before {
+  opacity: 0.85;
+  color: #00F0FF;
+  text-shadow: -3px 0 #00F0FF;
+  animation: rgb-glitch-slice-top 0.32s steps(2, end) infinite;
+}
+
+.rgb-glitch-active::after,
+.rgb-glitch-text:hover::after {
+  opacity: 0.85;
+  color: #FF006E;
+  text-shadow: 3px 0 #FF006E;
+  animation: rgb-glitch-slice-bottom 0.32s steps(2, end) infinite;
+}
+
+@keyframes rgb-glitch-slice-top {
+  0% {
+    clip-path: polygon(0 6%, 100% 6%, 100% 28%, 0 28%);
+    transform: translate3d(-4px, -1px, 0);
+  }
+  33% {
+    clip-path: polygon(0 38%, 100% 38%, 100% 56%, 0 56%);
+    transform: translate3d(3px, 1px, 0);
+  }
+  66% {
+    clip-path: polygon(0 14%, 100% 14%, 100% 34%, 0 34%);
+    transform: translate3d(-2px, 0, 0);
+  }
+  100% {
+    clip-path: polygon(0 48%, 100% 48%, 100% 66%, 0 66%);
+    transform: translate3d(4px, -1px, 0);
+  }
+}
+
+@keyframes rgb-glitch-slice-bottom {
+  0% {
+    clip-path: polygon(0 62%, 100% 62%, 100% 88%, 0 88%);
+    transform: translate3d(4px, 1px, 0);
+  }
+  33% {
+    clip-path: polygon(0 24%, 100% 24%, 100% 42%, 0 42%);
+    transform: translate3d(-3px, -1px, 0);
+  }
+  66% {
+    clip-path: polygon(0 72%, 100% 72%, 100% 94%, 0 94%);
+    transform: translate3d(2px, 0, 0);
+  }
+  100% {
+    clip-path: polygon(0 54%, 100% 54%, 100% 76%, 0 76%);
+    transform: translate3d(-4px, 1px, 0);
+  }
+}
+
+/* Rotating Border Beam */
+@keyframes border-beam-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-border-beam {
+  animation: border-beam-spin 3s linear infinite;
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00F0FF;
+}
